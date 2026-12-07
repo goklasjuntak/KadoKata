@@ -30,12 +30,19 @@ export default function CredentialBuilder({
   const [footerStyle, setFooterStyle] = useState('glass');
   const [musicId, setMusicId] = useState('wish');
   const [isPublishing, setIsPublishing] = useState(false);
+  const [cardError, setCardError] = useState(false);
   const credId = useMemo(() => generateCredentialId(), []);
 
-  const selectedCard = getCardById(selectedCardId);
+  const selectedCard = selectedCardId ? getCardById(selectedCardId) : null;
+  const previewCard = selectedCard || CARD_DESIGNS[0];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!selectedCard) {
+      setCardError(true);
+      return;
+    }
+    setCardError(false);
     setIsPublishing(true);
 
     const payload = {
@@ -118,7 +125,10 @@ export default function CredentialBuilder({
                     <button
                       key={card.id}
                       type="button"
-                      onClick={() => onSelectCard(card.id)}
+                      onClick={() => {
+                        onSelectCard(card.id);
+                        setCardError(false);
+                      }}
                       className={`group relative cursor-pointer rounded-2xl border p-2 text-left transition-all ${
                         active
                           ? 'border-[#1F2430] bg-[#1F2430] text-[#F1ECEA] shadow-md'
@@ -250,10 +260,18 @@ export default function CredentialBuilder({
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F1ECEA] px-4 py-3 text-xs text-[#5B5A62]">
               <span>
                 Kartu Terpilih:{' '}
-                <strong className="text-[#1F2430]">{selectedCard.name}</strong>
+                <strong className="text-[#1F2430]">
+                  {selectedCard ? selectedCard.name : 'Belum dipilih'}
+                </strong>
               </span>
               <span>Natal 2026</span>
             </div>
+
+            {cardError && (
+              <p className="text-xs font-medium text-[#7D1827]">
+                Pilih salah satu desain kartu di atas terlebih dahulu ya.
+              </p>
+            )}
 
             {/* Submit Button */}
             <button
@@ -277,7 +295,7 @@ export default function CredentialBuilder({
 
             <InteractiveTiltCard className="w-full max-w-[340px]">
               <CardArtwork
-                card={selectedCard}
+                card={previewCard}
                 to={to || 'Clarissa'}
                 from={from || 'Budi'}
                 footerStyle={footerStyle}

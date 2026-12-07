@@ -14,7 +14,7 @@ import { fetchGreetingFromSupabase } from './utils/supabase';
 
 export default function App() {
   const [forceStudio, setForceStudio] = useState(false);
-  const [selectedCardId, setSelectedCardId] = useState('card-1');
+  const [selectedCardId, setSelectedCardId] = useState(null);
   const [shareData, setShareData] = useState(null);
   const [showDonateModal, setShowDonateModal] = useState(false);
   const [isDarkNav, setIsDarkNav] = useState(false);
