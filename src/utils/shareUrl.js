@@ -54,6 +54,21 @@ function toSlug(text) {
     .replace(/^-+|-+$/g, '');
 }
 
+export function buildShortCredentialUrl({ to, from, id }) {
+  const url = new URL(window.location.href);
+  const params = new URLSearchParams();
+
+  const untukSlug = toSlug(to);
+  const dariSlug = toSlug(from);
+  if (untukSlug) params.set('untuk', untukSlug);
+  if (dariSlug) params.set('dari', dariSlug);
+  params.set('id', id);
+
+  url.search = `?${params.toString()}`;
+  url.hash = '';
+  return url.toString();
+}
+
 export function buildCredentialUrl(payload) {
   const encoded = encodeCredential(payload);
   const url = new URL(window.location.href);

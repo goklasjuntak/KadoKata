@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { CARD_DESIGNS, getCardById } from '../data/cards';
-import { buildCredentialUrl, generateCredentialId } from '../utils/shareUrl';
+import { buildCredentialUrl, buildShortCredentialUrl, generateCredentialId } from '../utils/shareUrl';
+import { saveGreetingToSupabase } from '../utils/supabase';
 import CardArtwork from './CardArtwork';
 import InteractiveTiltCard from './InteractiveTiltCard';
 
@@ -28,14 +29,16 @@ export default function CredentialBuilder({
   const [message, setMessage] = useState('');
   const [footerStyle, setFooterStyle] = useState('glass');
   const [musicId, setMusicId] = useState('wish');
+  const [isPublishing, setIsPublishing] = useState(false);
   const credId = useMemo(() => generateCredentialId(), []);
 
   const selectedCard = getCardById(selectedCardId);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsPublishing(true);
 
-    const url = buildCredentialUrl({
+    const payload = {
       cardId: selectedCard.id,
       to: to.trim() || 'Orang Terkasih',
       from: from.trim() || 'Seseorang',
@@ -44,12 +47,31 @@ export default function CredentialBuilder({
       footerStyle,
       musicId,
       message: message.trim(),
-    });
+    };
 
+    let url = '';
+    try {
+      const shortId = await saveGreetingToSupabase(payload);
+      if (shortId) {
+        url = buildShortCredentialUrl({
+          to: payload.to,
+          from: payload.from,
+          id: shortId,
+        });
+      }
+    } catch {
+      // Fallback to URL-encoded link if Supabase is unreachable
+    }
+
+    if (!url) {
+      url = buildCredentialUrl(payload);
+    }
+
+    setIsPublishing(false);
     onShareReady({
       url,
-      to: to.trim() || 'Orang Terkasih',
-      from: from.trim() || 'Seseorang',
+      to: payload.to,
+      from: payload.from,
       credId,
       cardName: selectedCard.name,
     });
@@ -236,9 +258,12 @@ export default function CredentialBuilder({
             {/* Submit Button */}
             <button
               type="submit"
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[#1F2430] px-6 py-4 text-sm font-semibold text-[#F1ECEA] transition-all hover:bg-[#2E3546]"
+              disabled={isPublishing}
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[#1F2430] px-6 py-4 text-sm font-semibold text-[#F1ECEA] transition-all hover:bg-[#2E3546] disabled:opacity-60"
             >
-              <span>Terbitkan Link KadoKata</span>
+              <span>
+                {isPublishing ? 'Menerbitkan Link...' : 'Terbitkan Link KadoKata'}
+              </span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>

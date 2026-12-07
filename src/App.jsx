@@ -10,6 +10,7 @@ import ScrollShowcase from './components/ScrollShowcase';
 import ShareModal from './components/ShareModal';
 import Snowfall from './components/Snowfall';
 import { decodeCredential } from './utils/shareUrl';
+import { fetchGreetingFromSupabase } from './utils/supabase';
 
 export default function App() {
   const [forceStudio, setForceStudio] = useState(false);
@@ -18,13 +19,49 @@ export default function App() {
   const [showDonateModal, setShowDonateModal] = useState(false);
   const [isDarkNav, setIsDarkNav] = useState(false);
 
-  const sharedCredential = useMemo(() => {
-    const params = new URLSearchParams(window.location.search);
-    return decodeCredential(params.get('k'));
-  }, []);
+  const urlParams = useMemo(() => new URLSearchParams(window.location.search), []);
+  const shortId = urlParams.get('id');
+  const fallbackCredential = useMemo(
+    () => decodeCredential(urlParams.get('k')),
+    [urlParams]
+  );
+
+  const [dbCredential, setDbCredential] = useState(null);
+  const [loadingDb, setLoadingDb] = useState(Boolean(shortId));
 
   useEffect(() => {
-    if (sharedCredential && !forceStudio) {
+    if (!shortId) return;
+    let active = true;
+    fetchGreetingFromSupabase(shortId)
+      .then((data) => {
+        if (active) {
+          setDbCredential(data);
+          setLoadingDb(false);
+        }
+      })
+      .catch(() => {
+        if (active) setLoadingDb(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [shortId]);
+
+  const sharedCredential = dbCredential || fallbackCredential;
+
+  useEffect(() => {
+    if (loadingDb && !forceStudio) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#0B1D16] via-[#132A21] to-[#231015] text-white">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-[#EFCEBE]" />
+        <p className="mt-4 text-sm font-medium text-white/75">
+          Membuka KadoKata...
+        </p>
+      </div>
+    );
+  }
+
+  if (sharedCredential && !forceStudio) {
       document.title = `Untuk ${sharedCredential.to} - KadoKata`;
     } else {
       document.title = 'KadoKata - Kado Ucapan Natal';
@@ -54,6 +91,17 @@ export default function App() {
     setForceStudio(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (loadingDb && !forceStudio) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#0B1D16] via-[#132A21] to-[#231015] text-white">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-[#EFCEBE]" />
+        <p className="mt-4 text-sm font-medium text-white/75">
+          Membuka KadoKata...
+        </p>
+      </div>
+    );
+  }
 
   if (sharedCredential && !forceStudio) {
     return (
