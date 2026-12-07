@@ -391,13 +391,13 @@ export default function RecipientCredentialView({ credential, onCreateOwn }) {
         </AnimatePresence>
       </main>
 
-      {/* Sleek Floating Pill Footer */}
+      {/* Clean Footer without pill box */}
       <footer className="relative z-20 mx-auto flex max-w-5xl justify-center px-5 pb-8 sm:px-10">
-        <div className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border border-white/15 bg-black/25 px-5 py-2.5 text-xs text-white/75 shadow-lg backdrop-blur-md">
+        <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-white/70">
           <span className="font-semibold text-white">KadoKata</span>
-          <span className="text-white/25">•</span>
+          <span className="text-white/30">•</span>
           <span>Natal 2026</span>
-          <span className="text-white/25">•</span>
+          <span className="text-white/30">•</span>
           <button
             type="button"
             onClick={onCreateOwn}
