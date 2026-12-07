@@ -112,6 +112,30 @@ export default function DonateModal({ onClose }) {
             </div>
           </a>
 
+          <a
+            href="https://www.instagram.com/maydian.gps"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-2.5 flex items-center justify-between rounded-2xl border border-[#1F2430]/12 bg-white px-4 py-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#1F2430]/35 hover:shadow-md"
+          >
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-bold text-[#1F2430]">
+                  Follow Instagram Creator
+                </span>
+                <span className="rounded-full bg-[#7D1827]/10 px-2 py-0.5 text-[10px] font-bold text-[#7D1827]">
+                  @maydian.gps
+                </span>
+              </div>
+              <span className="mt-0.5 block text-xs text-[#5B5A62]">
+                Ikuti karya &amp; update proyek berikutnya
+              </span>
+            </div>
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F1ECEA] text-[#1F2430] transition group-hover:bg-[#7D1827] group-hover:text-white">
+              <ArrowUpRight className="h-4 w-4" />
+            </div>
+          </a>
+
           <div className="mt-5 flex items-center justify-center gap-1.5 text-center text-xs text-[#5B5A62]">
             <Heart className="h-3.5 w-3.5 text-rose-500" />
             <span>Terima kasih sudah berbagi kehangatan!</span>

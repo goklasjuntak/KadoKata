@@ -150,7 +150,17 @@ export default function ManifestoSection() {
             </div>
 
             <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#6E7180] sm:flex-row sm:items-center">
-              <span>© 2026 KadoKata. Semua kartu dibuat untuk dibagikan dengan hangat.</span>
+              <span>
+                © 2026 KadoKata. Dibuat oleh{' '}
+                <a
+                  href="https://www.instagram.com/maydian.gps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-white/85 transition hover:text-[#EFCEBE]"
+                >
+                  @maydian.gps
+                </a>
+              </span>
               <a
                 href="#builder"
                 className="font-semibold text-white transition hover:text-[#EFCEBE]"

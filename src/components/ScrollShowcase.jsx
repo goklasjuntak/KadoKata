@@ -183,7 +183,7 @@ export default function ScrollShowcase({ selectedCardId, onSelectCard }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#1F2430]/6 px-3.5 py-1 text-xs font-semibold tracking-wider text-[#938B90] uppercase"
+            className="mb-3 text-xs font-semibold tracking-[0.18em] text-[#938B90] uppercase"
           >
             <span>Edisi Natal 2026 • 5 Desain Pilihan</span>
           </motion.div>
