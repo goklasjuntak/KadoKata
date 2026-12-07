@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import CredentialBuilder from './components/CredentialBuilder';
 import DonateModal from './components/DonateModal';
 import FaqSection from './components/FaqSection';
+import IntroSplash from './components/IntroSplash';
 import ManifestoSection from './components/ManifestoSection';
 import Navbar from './components/Navbar';
 import RecipientCredentialView from './components/RecipientCredentialView';
 import ScrollShowcase from './components/ScrollShowcase';
 import ShareModal from './components/ShareModal';
+import Snowfall from './components/Snowfall';
 import { decodeCredential } from './utils/shareUrl';
 
 export default function App() {
@@ -23,9 +25,9 @@ export default function App() {
 
   useEffect(() => {
     if (sharedCredential && !forceStudio) {
-      document.title = `Untuk ${sharedCredential.to} — KadoKata`;
+      document.title = `Untuk ${sharedCredential.to} - KadoKata`;
     } else {
-      document.title = 'KadoKata — Kado Ucapan Natal Digital';
+      document.title = 'KadoKata - Kado Ucapan Natal';
     }
   }, [sharedCredential, forceStudio]);
 
@@ -64,6 +66,8 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#F1ECEA] text-[#1F2430]">
+      <IntroSplash />
+      <Snowfall color="#FFFFFF" count={26} fixed />
       <Navbar isDark={isDarkNav} onOpenDonate={() => setShowDonateModal(true)} />
 
       <ScrollShowcase

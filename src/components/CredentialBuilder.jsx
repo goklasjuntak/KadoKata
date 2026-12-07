@@ -69,8 +69,8 @@ export default function CredentialBuilder({
             Isi nama <span className="italic text-[#7D1827]">penerima</span> &amp; pengirim
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#5B5A62] sm:text-base">
-            Seperti sertifikat credential online — pilih salah satu dari 5 desain
-            kartu, masukkan nama penerima dan pengirim, lalu terbitkan linknya.
+            Pilih desain favoritmu, tulis nama serta ucapan singkat, lalu
+            kirimkan dalam amplop Natal yang berkesan.
           </p>
         </div>
 
@@ -86,9 +86,6 @@ export default function CredentialBuilder({
                 <label className="text-xs font-semibold tracking-wider text-[#1F2430] uppercase">
                   1. Pilih Desain Kartu (5 Edisi)
                 </label>
-                <span className="text-xs text-[#938B90]">
-                  Slot /cards/card-1..5.png
-                </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -106,23 +103,17 @@ export default function CredentialBuilder({
                           : 'border-[#1F2430]/10 bg-white/80 text-[#1F2430] hover:border-[#1F2430]/35'
                       }`}
                     >
-                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl">
-                        <div
-                          className={`flex h-full w-full flex-col justify-between bg-gradient-to-br ${card.placeholderBg} p-2`}
-                          style={{ color: card.accentColor }}
-                        >
-                          <span className="text-[10px] font-bold opacity-75">
-                            {card.number}
-                          </span>
-                          <span className="text-[11px] leading-tight font-bold">
-                            {card.name}
-                          </span>
-                        </div>
+                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#1F2430]/5">
+                        <img
+                          src={card.imageSrc}
+                          alt={card.name}
+                          className="h-full w-full object-cover"
+                        />
                       </div>
 
                       <div className="mt-2 flex items-center justify-between px-0.5">
-                        <span className="text-[11px] font-semibold">
-                          Edisi #{card.number}
+                        <span className="truncate text-[11px] font-semibold">
+                          {card.name}
                         </span>
                       </div>
                     </button>
@@ -236,10 +227,10 @@ export default function CredentialBuilder({
             {/* Credential Meta Strip */}
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F1ECEA] px-4 py-3 text-xs text-[#5B5A62]">
               <span>
-                Edisi Terpilih:{' '}
+                Kartu Terpilih:{' '}
                 <strong className="text-[#1F2430]">{selectedCard.name}</strong>
               </span>
-              <span>Desain #{selectedCard.number}</span>
+              <span>Natal 2026</span>
             </div>
 
             {/* Submit Button */}

@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import christmasTreeImg from '../assets/christmas-tree.png';
+import logoWhiteImg from '../assets/kadokata-logo-white.png';
 
 export default function ManifestoSection() {
   return (
@@ -51,7 +53,7 @@ export default function ManifestoSection() {
               hangat
             </span>{' '}
             yang terasa seperti{' '}
-            <span className="text-[#6E7180]">kado nyata —</span> bukan sekadar{' '}
+            <span className="text-[#6E7180]">kado nyata,</span> bukan sekadar{' '}
             <span className="inline-block rotate-2 rounded-[10px] bg-[#B0AEC6] px-3 py-0.5 align-middle text-[0.45em] font-semibold text-[#1F2430]">
               pesan singkat
             </span>{' '}
@@ -62,23 +64,12 @@ export default function ManifestoSection() {
           <footer className="mt-20 border-t border-white/10 pt-14">
             <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
               <div className="md:col-span-5">
-                <div className="flex items-center gap-2.5 text-white">
-                  <svg viewBox="0 0 48 48" className="h-8 w-8" fill="none">
-                    <circle cx="24" cy="12.5" r="8.5" fill="currentColor" />
-                    <path
-                      d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z"
-                      fill="currentColor"
-                    />
-                    <path
-                      d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0"
-                      stroke="currentColor"
-                      strokeWidth="4.2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  <span className="text-xl font-bold tracking-[-0.03em]">
-                    KadoKata
-                  </span>
+                <div className="inline-flex items-center">
+                  <img
+                    src={logoWhiteImg}
+                    alt="KadoKata"
+                    className="h-8 w-auto object-contain"
+                  />
                 </div>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#8C8F9A]">
                   Untuk mereka yang belum berani mengucapkannya secara langsung,
@@ -171,12 +162,78 @@ export default function ManifestoSection() {
         </motion.div>
       </div>
 
-      {/* Subtle Giant Editorial Watermark */}
+      {/* Winter Footer Scene: Snowbanks, Custom Christmas Trees & Snowman */}
       <div
         aria-hidden="true"
-        className="pointer-events-none mt-8 overflow-hidden text-center text-[18vw] leading-[0.82] font-bold tracking-[-0.05em] text-white/[0.03] select-none"
+        className="pointer-events-none relative mt-10 h-44 w-full overflow-hidden sm:h-52 lg:h-60"
       >
-        KadoKata
+        {/* Back Snow Hill */}
+        <svg
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="xMidYMax slice"
+          className="absolute inset-0 h-full w-full"
+        >
+          <path
+            d="M0 240 L0 165 Q 320 115 680 165 T 1440 150 L 1440 240 Z"
+            fill="#CBD5E1"
+            opacity="0.22"
+          />
+        </svg>
+
+        {/* Left Christmas Trees */}
+        <img
+          src={christmasTreeImg}
+          alt=""
+          className="absolute bottom-4 left-[4%] h-36 w-auto object-contain drop-shadow-lg sm:bottom-5 sm:left-[7%] sm:h-48"
+        />
+        <img
+          src={christmasTreeImg}
+          alt=""
+          className="absolute bottom-5 left-[15%] hidden h-28 w-auto object-contain opacity-90 drop-shadow-md md:block"
+        />
+
+        {/* Right Christmas Tree */}
+        <img
+          src={christmasTreeImg}
+          alt=""
+          className="absolute right-[5%] bottom-4 h-36 w-auto object-contain drop-shadow-lg sm:right-[7%] sm:bottom-5 sm:h-48"
+        />
+
+        {/* Snowman + Foreground Snowbanks */}
+        <svg
+          viewBox="0 0 1440 240"
+          preserveAspectRatio="xMidYMax slice"
+          className="relative z-10 block h-full w-full"
+        >
+          {/* Cute Snowman on the Right-Center */}
+          <g transform="translate(1060, 74)">
+            <path d="M18 78 L-10 58 M-4 62 L-12 50" stroke="#5C3A21" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M62 78 L90 58 M84 62 L92 50" stroke="#5C3A21" strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="40" cy="106" r="30" fill="#F8FAFC" />
+            <circle cx="40" cy="68" r="22" fill="#FFFFFF" />
+            <circle cx="40" cy="36" r="16" fill="#FFFFFF" />
+            <rect x="24" y="48" width="32" height="8" rx="4" fill="#7D1827" />
+            <rect x="44" y="52" width="8" height="20" rx="4" fill="#7D1827" />
+            <rect x="22" y="20" width="36" height="5" rx="2.5" fill="#1F2430" />
+            <rect x="28" y="4" width="24" height="17" rx="3" fill="#1F2430" />
+            <rect x="28" y="16" width="24" height="3.5" fill="#7D1827" />
+            <circle cx="34" cy="33" r="2.2" fill="#1F2430" />
+            <circle cx="46" cy="33" r="2.2" fill="#1F2430" />
+            <polygon points="40,36 53,39 40,41" fill="#F97316" />
+            <circle cx="40" cy="68" r="2.5" fill="#1F2430" />
+            <circle cx="40" cy="80" r="2.5" fill="#1F2430" />
+          </g>
+
+          {/* Foreground Snowbanks (Tumpukan Salju) */}
+          <path
+            d="M0 240 L0 185 Q 180 155 380 190 T 760 182 T 1140 175 T 1440 188 L 1440 240 Z"
+            fill="#E2E8F0"
+          />
+          <path
+            d="M0 240 L0 202 Q 260 178 520 204 T 1040 194 T 1440 206 L 1440 240 Z"
+            fill="#F1ECEA"
+          />
+        </svg>
       </div>
     </section>
   );

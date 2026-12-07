@@ -10,6 +10,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { getCardById } from '../data/cards';
+import logoWhiteImg from '../assets/kadokata-logo-white.png';
 import { downloadCredentialPng, downloadStoryPng } from '../utils/downloadCard';
 import { musicBox } from '../utils/musicBox';
 import CardArtwork from './CardArtwork';
@@ -98,24 +99,13 @@ export default function RecipientCredentialView({ credential, onCreateOwn }) {
         <button
           type="button"
           onClick={onCreateOwn}
-          className="flex cursor-pointer items-center gap-2 text-white transition hover:opacity-80"
+          className="flex cursor-pointer items-center transition hover:opacity-85"
         >
-          <svg viewBox="0 0 48 48" className="h-9 w-9" fill="none">
-            <circle cx="24" cy="12.5" r="8.5" fill="currentColor" />
-            <path
-              d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z"
-              fill="currentColor"
-            />
-            <path
-              d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0"
-              stroke="currentColor"
-              strokeWidth="4.2"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span className="text-base font-bold tracking-[-0.03em]">
-            KadoKata
-          </span>
+          <img
+            src={logoWhiteImg}
+            alt="KadoKata"
+            className="h-7 w-auto object-contain sm:h-8"
+          />
         </button>
 
         <div className="flex items-center gap-2">

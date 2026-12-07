@@ -206,6 +206,17 @@ export default function ScrollShowcase({ selectedCardId, onSelectCard }) {
             Pilih desain kartu, tulis nama, dan kirimkan dalam amplop Natal
             interaktif.
           </motion.p>
+
+          <motion.a
+            href="#builder"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="pointer-events-auto mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#1F2430]/8 px-4 py-2 text-xs font-semibold text-[#1F2430] backdrop-blur-sm transition hover:bg-[#1F2430]/15"
+          >
+            <span>Scroll untuk animasi atau langsung Buat Kado</span>
+            <ArrowDown className="h-3.5 w-3.5" />
+          </motion.a>
         </motion.div>
 
         {/* Process Headline (Phase 2) */}
@@ -287,16 +298,6 @@ export default function ScrollShowcase({ selectedCardId, onSelectCard }) {
           })}
         </div>
 
-        {/* Bottom Scroll / Jump Hint */}
-        <div className="pointer-events-auto absolute inset-x-0 bottom-6 z-30 flex justify-center">
-          <a
-            href="#builder"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1F2430]/8 px-4 py-2 text-xs font-semibold text-[#1F2430] backdrop-blur-sm transition hover:bg-[#1F2430]/15"
-          >
-            <span>Scroll untuk animasi atau langsung Buat Kado</span>
-            <ArrowDown className="h-3.5 w-3.5" />
-          </a>
-        </div>
       </div>
     </section>
   );

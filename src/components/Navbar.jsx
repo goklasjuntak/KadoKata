@@ -1,4 +1,6 @@
 import { ArrowRight, Coffee } from 'lucide-react';
+import logoImg from '../assets/kadokata-logo.png';
+import logoWhiteImg from '../assets/kadokata-logo-white.png';
 
 export default function Navbar({ isDark = false, onOpenDonate }) {
   return (
@@ -13,28 +15,13 @@ export default function Navbar({ isDark = false, onOpenDonate }) {
       <a
         href="#top"
         aria-label="KadoKata beranda"
-        className={`pointer-events-auto flex items-center gap-2.5 transition-colors duration-300 ${
-          isDark ? 'text-white' : 'text-[#1F2430]'
-        }`}
+        className="pointer-events-auto flex items-center transition-opacity duration-300 hover:opacity-85"
       >
-        <svg
-          viewBox="0 0 48 48"
-          className="h-10 w-10 sm:h-11 sm:w-11"
-          fill="none"
-        >
-          <circle cx="24" cy="12.5" r="8.5" fill="currentColor" />
-          <path
-            d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z"
-            fill="currentColor"
-          />
-          <path
-            d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0"
-            stroke="currentColor"
-            strokeWidth="4.2"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span className="text-lg font-bold tracking-[-0.03em]">KadoKata</span>
+        <img
+          src={isDark ? logoWhiteImg : logoImg}
+          alt="KadoKata"
+          className="h-7 w-auto object-contain sm:h-8"
+        />
       </a>
 
       {/* Center Links */}
