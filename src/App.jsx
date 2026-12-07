@@ -50,18 +50,7 @@ export default function App() {
   const sharedCredential = dbCredential || fallbackCredential;
 
   useEffect(() => {
-    if (loadingDb && !forceStudio) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#0B1D16] via-[#132A21] to-[#231015] text-white">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-[#EFCEBE]" />
-        <p className="mt-4 text-sm font-medium text-white/75">
-          Membuka KadoKata...
-        </p>
-      </div>
-    );
-  }
-
-  if (sharedCredential && !forceStudio) {
+    if (sharedCredential && !forceStudio) {
       document.title = `Untuk ${sharedCredential.to} - KadoKata`;
     } else {
       document.title = 'KadoKata - Kado Ucapan Natal';
