@@ -121,16 +121,15 @@ export default function ManifestoSection() {
                     <li>Natal 2026</li>
                     <li className="text-[#EFCEBE]">Gratis untuk Semua</li>
                     <li>
-                      {/* Ganti username Instagram di bawah jika akun sudah dibuat */}
                       <a
-                        href="https://instagram.com/kadokata.id"
+                        href="https://www.instagram.com/hellohepify/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-white/80 transition hover:text-[#EFCEBE]"
                       >
                         <svg
                           viewBox="0 0 24 24"
-                          className="h-3.5 w-3.5"
+                          className="h-3.5 w-3.5 shrink-0"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
@@ -141,7 +140,7 @@ export default function ManifestoSection() {
                           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                           <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                         </svg>
-                        <span>@kadokata.id</span>
+                        <span>Hepify Creative Studio</span>
                       </a>
                     </li>
                   </ul>
