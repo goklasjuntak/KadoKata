@@ -14,9 +14,9 @@ const FOOTER_STYLES = [
 ];
 
 const MUSIC_CHOICES = [
-  { id: 'wish', label: 'We Wish You a Merry Christmas' },
-  { id: 'silent', label: 'Silent Night (Lembut)' },
-  { id: 'none', label: 'Tanpa Musik' },
+  { id: 'wish', label: 'Music 1' },
+  { id: 'silent', label: 'Music 2' },
+  { id: 'none', label: 'Tanpa Music' },
 ];
 
 export default function CredentialBuilder({
